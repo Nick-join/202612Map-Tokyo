@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的地圖導覽</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #2E312F;
+      color: #ffffff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #d1d5db;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .info-section {
+      margin-bottom: 1.25rem;
+    }
+
+    .info-section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: #2E312F;
+    }
+
+    /* 響應式地圖容器 */
+    .map-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 65%; /* 控制地圖長寬比，手機版可依需求調整 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .map-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .actions {
+      margin-top: 1.25rem;
+      text-align: right;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #2E312F;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #4a4e4b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 600px) {
+      .map-container {
+        padding-bottom: 100%; /* 手機螢幕時讓地圖更高一點，方便操作 */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>精選地點導覽地圖</h1>
+    <p>點擊地圖上的標記，查看詳細資訊與路線規劃</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="info-section">
+        <h2>互動地圖</h2>
+        <p>你可以直接縮放、拖曳地圖，或點擊左上角圖示展開完整景點清單。</p>
+      </div>
+
+      <div class="map-container">
+        <iframe 
+          src="https://google.com" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="https://google.com" target="_blank" rel="noopener noreferrer">
+          在 Google 地圖中開啟全螢幕 ↗
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 地圖導覽頁面</p>
+  </footer>
+
+</body>
+</html>
