@@ -1,152 +1,171 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026 東京自由行地圖導覽</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 東京自由行地圖導覽</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            min-height: 100dvh; /* 適配手機瀏覽器動態工具列 */
+        }
+        header {
+            background-color: #2E312F;
+            color: #ffffff;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        header p {
+            font-size: 0.9rem;
+            color: #d1d5db;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .info-section {
+            margin-bottom: 1rem;
+        }
+        .info-section h2 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+            color: #2E312F;
+        }
+        .info-section p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        /* 響應式地圖容器 */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 600px; /* 電腦版固定高度 */
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .actions {
+            margin-top: 1rem;
+            text-align: right;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #2E312F;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.75rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #4a4e4b;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
-      background-color: #f4f6f8;
-      color: #333;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    header {
-      background-color: #2E312F;
-      color: #ffffff;
-      padding: 1.5rem 1rem;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    header h1 {
-      font-size: 1.75rem;
-      margin-bottom: 0.4rem;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      color: #d1d5db;
-    }
-
-    main {
-      flex: 1;
-      width: 100%;
-      max-width: 1000px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    .info-section {
-      margin-bottom: 1.25rem;
-    }
-
-    .info-section h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-      color: #2E312F;
-    }
-
-    /* 響應式地圖容器 */
-    .map-container {
-      position: relative;
-      width: 100%;
-      padding-bottom: 65%; /* 控制地圖長寬比，手機版可依需求調整 */
-      height: 0;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid #e5e7eb;
-    }
-
-    .map-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .actions {
-      margin-top: 1.25rem;
-      text-align: right;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: #2E312F;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      transition: background-color 0.2s;
-    }
-
-    .btn:hover {
-      background-color: #4a4e4b;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.85rem;
-      color: #6b7280;
-    }
-
-    @media (max-width: 600px) {
-      .map-container {
-        padding-bottom: 100%; /* 手機螢幕時讓地圖更高一點，方便操作 */
-      }
-    }
-  </style>
+        /* 手機版專屬優化 */
+        @media (max-width: 600px) {
+            header {
+                padding: 0.85rem 1rem;
+            }
+            header h1 {
+                font-size: 1.2rem;
+            }
+            header p {
+                font-size: 0.8rem;
+            }
+            main {
+                margin: 0.5rem auto;
+                padding: 0 0.5rem; /* 減少左右邊距，釋放地圖寬度 */
+            }
+            .card {
+                padding: 0.85rem; /* 減少卡片內距 */
+                border-radius: 8px;
+            }
+            .info-section {
+                margin-bottom: 0.65rem;
+            }
+            .info-section h2 {
+                font-size: 1.05rem;
+            }
+            .info-section p {
+                font-size: 0.85rem;
+            }
+            .map-container {
+                height: 70dvh; /* 讓地圖直接佔據手機螢幕 70% 高度，操作最順手 */
+                min-height: 450px;
+            }
+            .btn {
+                display: block; /* 手機版按鈕改為滿版寬度，單手更好點擊 */
+                width: 100%;
+                text-align: center;
+                padding: 0.85rem;
+            }
+        }
+    </style>
 </head>
 <body>
-
-  <header>
-    <h1>2026 東京自由行地圖導覽</h1>
-    <p>點擊地圖上的標記，查看詳細資訊與路線規劃</p>
-  </header>
-
-  <main>
-    <div class="card">
-      <div class="info-section">
-        <h2>互動地圖</h2>
-        <p>你可以直接縮放、拖曳地圖，或點擊左上角圖示展開完整景點清單。</p>
-      </div>
-
-      <div class="map-container">
-        <iframe src="https://www.google.com/maps/d/embed?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&ehbc=2E312F" width="640" height="480"></iframe>
-      </div>
-
-      <div class="actions">
-        <a class="btn" href="https://www.google.com/maps/d/edit?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&usp=sharing" target="_blank" rel="noopener noreferrer">
-          在 Google 地圖中開啟全螢幕 ↗
-        </a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <p>© 2026 東京自由行地圖導覽</p>
-  </footer>
-
+    <header>
+        <h1>2026 東京自由行地圖導覽</h1>
+        <p>點擊地圖上的標記，查看詳細資訊與路線規劃</p>
+    </header>
+    <main>
+        <div class="card">
+            <div class="info-section">
+                <h2>互動地圖</h2>
+                <p>雙指縮放、單指拖曳地圖，或點擊左上角圖示展開景點清單。</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/d/embed?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&ehbc=2E312F"></iframe>
+            </div>
+            <div class="actions">
+                <a class="btn" href="https://google.com" target="_blank" rel="noopener noreferrer">
+                    在 Google 地圖 App 中開啟 ↗
+                </a>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>© 2026 東京自由行地圖導覽</p>
+    </footer>
 </body>
 </html>
