@@ -11,14 +11,14 @@
             padding: 0;
         }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "Noto Sans JP", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
             background-color: #f4f6f8;
             color: #333;
             line-height: 1.6;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            min-height: 100dvh;
+            min-height: 100dvh; /* 適配手機瀏覽器動態工具列 */
         }
         header {
             background-color: #2E312F;
@@ -26,33 +26,6 @@
             padding: 1.25rem 1rem;
             text-align: center;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-            position: relative;
-        }
-        /* 語言切換按鈕列 */
-        .lang-switcher {
-            display: flex;
-            justify-content: center;
-            gap: 0.4rem;
-            margin-bottom: 0.75rem;
-        }
-        .lang-btn {
-            background-color: rgba(255, 255, 255, 0.12);
-            color: #e5e7eb;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .lang-btn:hover {
-            background-color: rgba(255, 255, 255, 0.25);
-        }
-        .lang-btn.active {
-            background-color: #ffffff;
-            color: #2E312F;
-            font-weight: 600;
-            border-color: #ffffff;
         }
         header h1 {
             font-size: 1.5rem;
@@ -87,10 +60,11 @@
             font-size: 0.9rem;
             color: #555;
         }
+        /* 響應式地圖容器 */
         .map-container {
             position: relative;
             width: 100%;
-            height: 600px;
+            height: 600px; /* 電腦版固定高度 */
             overflow: hidden;
             border-radius: 8px;
             border: 1px solid #e5e7eb;
@@ -128,16 +102,6 @@
             color: #6b7280;
         }
 
-        /* 電腦版將語言切換器固定在右上角 */
-        @media (min-width: 601px) {
-            .lang-switcher {
-                position: absolute;
-                top: 1rem;
-                right: 1.25rem;
-                margin-bottom: 0;
-            }
-        }
-
         /* 手機版專屬優化 */
         @media (max-width: 600px) {
             header {
@@ -151,10 +115,10 @@
             }
             main {
                 margin: 0.5rem auto;
-                padding: 0 0.5rem;
+                padding: 0 0.5rem; /* 減少左右邊距，釋放地圖寬度 */
             }
             .card {
-                padding: 0.85rem;
+                padding: 0.85rem; /* 減少卡片內距 */
                 border-radius: 8px;
             }
             .info-section {
@@ -167,11 +131,11 @@
                 font-size: 0.85rem;
             }
             .map-container {
-                height: 70dvh;
+                height: 70dvh; /* 讓地圖直接佔據手機螢幕 70% 高度，操作最順手 */
                 min-height: 450px;
             }
             .btn {
-                display: block;
+                display: block; /* 手機版按鈕改為滿版寬度，單手更好點擊 */
                 width: 100%;
                 text-align: center;
                 padding: 0.85rem;
@@ -181,117 +145,27 @@
 </head>
 <body>
     <header>
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-            <button type="button" class="lang-btn active" data-lang="zh-Hant">繁中</button>
-            <button type="button" class="lang-btn" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="ja">日本語</button>
-        </div>
-        <h1 data-i18n="title">2026 東京自由行地圖導覽</h1>
-        <p data-i18n="subtitle">點擊地圖上的標記，查看詳細資訊與路線規劃</p>
+        <h1>2026 東京自由行地圖導覽</h1>
+        <p>點擊地圖上的標記，查看詳細資訊與路線規劃</p>
     </header>
     <main>
         <div class="card">
             <div class="info-section">
-                <h2 data-i18n="mapHeading">互動地圖</h2>
-                <p data-i18n="mapDesc">雙指縮放、單指拖曳地圖，或點擊左上角圖示展開景點清單。</p>
+                <h2>互動地圖</h2>
+                <p>雙指縮放、單指拖曳地圖，或點擊左上角圖示展開景點清單。</p>
             </div>
             <div class="map-container">
-                <iframe id="google-map" src="https://www.google.com/maps/d/embed?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&ehbc=2E312F"></iframe>
+                <iframe src="https://www.google.com/maps/d/embed?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&ehbc=2E312F"></iframe>
             </div>
             <div class="actions">
-                <a id="open-app-btn" class="btn" href="https://www.google.com/maps/d/viewer?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&ehbc=2E312F"_blank" rel="noopener noreferrer">
+                <a class="btn" href="https://www.google.com/maps/d/viewer?mid=1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w&ehbc=2E312F"_blank" rel="noopener noreferrer">
                     在 Google 地圖 App 中開啟 ↗
                 </a>
             </div>
         </div>
     </main>
     <footer>
-        <p data-i18n="footer">© 2026 東京自由行地圖導覽</p>
+        <p>© 2026 東京自由行地圖導覽</p>
     </footer>
-
-    <script>
-        const translations = {
-            "zh-Hant": {
-                mapHl: "zh-TW",
-                pageTitle: "2026 東京自由行地圖導覽",
-                title: "2026 東京自由行地圖導覽",
-                subtitle: "點擊地圖上的標記，查看詳細資訊與路線規劃",
-                mapHeading: "互動地圖",
-                mapDesc: "雙指縮放、單指拖曳地圖，或點擊左上角圖示展開景點清單。",
-                openBtn: "在 Google 地圖 App 中開啟 ↗",
-                footer: "© 2026 東京自由行地圖導覽"
-            },
-            "en": {
-                mapHl: "en",
-                pageTitle: "2026 Tokyo Travel Map Guide",
-                title: "2026 Tokyo Travel Map Guide",
-                subtitle: "Tap markers on the map to view details and directions",
-                mapHeading: "Interactive Map",
-                mapDesc: "Pinch to zoom, drag to move, or tap the top-left icon to open the location list.",
-                openBtn: "Open in Google Maps App ↗",
-                footer: "© 2026 Tokyo Travel Map Guide"
-            },
-            "ja": {
-                mapHl: "ja",
-                pageTitle: "2026 東京個人旅行マップガイド",
-                title: "2026 東京個人旅行マップガイド",
-                subtitle: "地図上のピンをタップして、詳細情報やルートを確認できます",
-                mapHeading: "インタラクティブマップ",
-                mapDesc: "ピンチ操作で拡大・縮小、ドラッグで移動、左上のアイコンからスポット一覧を開けます。",
-                openBtn: "Google マップアプリで開く ↗",
-                footer: "© 2026 東京個人旅行マップガイド"
-            }
-        };
-
-        const mapBaseId = "1mFeELp7YCG6y1qJrgJkHUpZDn9f9Y0w";
-        const mapColor = "2E312F";
-        const langButtons = document.querySelectorAll(".lang-btn");
-        const mapIframe = document.getElementById("google-map");
-        const openAppBtn = document.getElementById("open-app-btn");
-
-        function setLanguage(lang) {
-            const dict = translations[lang] || translations["zh-Hant"];
-
-            // 更新網頁語系與標題
-            document.documentElement.lang = lang;
-            document.title = dict.pageTitle;
-
-            // 更新頁面文字
-            document.querySelectorAll("[data-i18n]").forEach(el => {
-                const key = el.getAttribute("data-i18n");
-                if (dict[key]) {
-                    el.textContent = dict[key];
-                }
-            });
-
-            // 同步更新 Google 地圖介面語言參數 (hl)
-            const newEmbedUrl = `https://google.com{mapBaseId}&ehbc=${mapColor}&hl=${dict.mapHl}`;
-            const newViewerUrl = `https://google.com{mapBaseId}&ehbc=${mapColor}&hl=${dict.mapHl}`;
-            
-            if (mapIframe.src !== newEmbedUrl) {
-                mapIframe.src = newEmbedUrl;
-            }
-            openAppBtn.href = newViewerUrl;
-
-            // 更新按鈕狀態
-            langButtons.forEach(btn => {
-                btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-            });
-
-            // 儲存使用者的語言偏好
-            localStorage.setItem("preferredLang", lang);
-        }
-
-        // 綁定點擊事件
-        langButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                setLanguage(btn.getAttribute("data-lang"));
-            });
-        });
-
-        // 載入時套用上次選擇的語言（預設繁中）
-        const savedLang = localStorage.getItem("preferredLang") || "zh-Hant";
-        setLanguage(savedLang);
-    </script>
 </body>
 </html>
